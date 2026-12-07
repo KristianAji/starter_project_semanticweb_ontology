@@ -1,80 +1,122 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Starter Project Ontologi (.owl)</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
-  <div class="container">
-    <h1>Starter Project Ontologi dan Web Semantik</h1>
-    <p class="subtitle">Versi 2 — membaca file <code>.owl</code> hasil Protégé secara langsung.</p>
+{% extends "base.html" %}
+{% block title %}Basis Pengetahuan Ontologi Musik (.owl){% endblock %}
 
-    <div class="info-box">
-      <strong>File ontologi aktif:</strong> <code>{{ ontology_path }}</code><br>
-      Anda dapat mengganti file contoh ini dengan file <code>.owl</code> hasil ekspor dari Protégé, asalkan namespace dan nama entitas/query disesuaikan.
+{% block content %}
+  <h1>Basis Pengetahuan Ontologi Musik</h1>
+  <p class="subtitle">Aplikasi Web Semantik berbasis <code>rdflib</code>, <code>OWL 2 RL</code>, dan <code>SPARQL</code>.</p>
+
+  <div class="info-box">
+    <strong>File ontologi aktif:</strong> <code>{{ ontology_path }}</code><br>
+    <strong>Statistik Triple:</strong>
+    Graf Mentah (<code>raw_graph</code>) = <strong>{{ raw_count }}</strong> triple |
+    Setelah OWL 2 RL Reasoning (<code>inferred_graph</code>) = <strong>{{ inferred_count }}</strong> triple
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h2>1. Cari Lagu per Genre & Tahun</h2>
+      <form action="/genre" method="get">
+        <label class="field-label" for="genre">Genre (<code>rdfs:subClassOf Musik:Lagu</code>)</label>
+        <select name="genre" id="genre">
+          <option value="Lagu">Lagu (Semua Subgenre)</option>
+          {% for item in genres %}
+          <option value="{{ item.id }}">{{ item.label }}</option>
+          {% endfor %}
+        </select>
+
+        <label class="field-label" for="max_tahun">Tahun Rilis Maksimal (&lt;=)</label>
+        <input type="number" name="max_tahun" id="max_tahun" value="2025" min="1900" max="2030">
+
+        <button type="submit">Cari Lagu</button>
+      </form>
+      <p style="font-size: 0.85em; margin-top: 10px; color: #555;">Pilih <strong>Lagu</strong> dan isi <code>2009</code> untuk menguji inferensi <code>rdfs:subClassOf</code> (Q2).</p>
     </div>
 
-    <div class="card-grid">
-      <div class="card">
-        <h2>Cari berdasarkan dosen</h2>
-        <form action="/lecturer" method="get">
-          <select name="name">
-            {% for item in lecturers %}
-            <option value="{{ item }}">{{ item }}</option>
-            {% endfor %}
-          </select>
-          <button type="submit">Lihat Mata Kuliah</button>
-        </form>
-      </div>
-
-      <div class="card">
-        <h2>Lihat prasyarat mata kuliah</h2>
-        <form action="/prerequisite" method="get">
-          <select name="name">
-            {% for item in courses %}
-            <option value="{{ item }}">{{ item }}</option>
-            {% endfor %}
-          </select>
-          <button type="submit">Lihat Prasyarat Langsung</button>
-        </form>
-      </div>
-
-      <div class="card" style="border: 2px solid #4a90e2; background-color: #f0f8ff;">
-        <h2>✨ Lihat prasyarat (Inferensi OWL)</h2>
-        <form action="/inferred_prerequisite" method="get">
-          <select name="name">
-            {% for item in courses %}
-            <option value="{{ item }}">{{ item }}</option>
-            {% endfor %}
-          </select>
-          <button type="submit">Jalankan Reasoner & Cari</button>
-        </form>
-        <p style="font-size: 0.85em; margin-top: 10px; color: #555;">Memanfaatkan Transitive Property untuk menemukan prasyarat tidak langsung.</p>
-      </div>
-
-      <div class="card">
-        <h2>Lihat mata kuliah per semester</h2>
-        <form action="/semester" method="get">
-          <select name="name">
-            {% for item in semesters %}
-            <option value="{{ item }}">{{ item }}</option>
-            {% endfor %}
-          </select>
-          <button type="submit">Lihat Daftar</button>
-        </form>
-      </div>
+    <div class="card">
+      <h2>2. Profil Musisi & Rantai Inspirasi</h2>
+      <form action="/musisi" method="get">
+        <label class="field-label" for="musisi_id">Pilih Musisi (<code>Musik:Musisi</code>)</label>
+        <select name="id" id="musisi_id">
+          {% for item in musisi %}
+          <option value="{{ item.id }}" {% if item.id == "Olivia_Rodrigo" %}selected{% endif %}>{{ item.label }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Lihat Profil & Diskografi</button>
+      </form>
+      <p style="font-size: 0.85em; margin-top: 10px; color: #555;">Menguji <code>owl:inverseOf</code> (<code>menyanyikan</code>) dan <code>owl:TransitiveProperty</code> (<code>terinspirasiDari</code>).</p>
     </div>
 
-    <div class="notes">
-      <h3>Catatan penggunaan</h3>
-      <ul>
-        <li>Project ini memakai <code>rdflib.Graph().parse("data/academic_ontology.owl")</code>.</li>
-        <li>Jika file hasil Protégé menggunakan namespace lain, ubah nilai <code>BASE</code> di <code>app.py</code>.</li>
-        <li>Jika nama class/property berbeda, sesuaikan query SPARQL dan route terkait.</li>
-      </ul>
+    <div class="card">
+      <h2>3. Penelusuran Playlist & Lagu</h2>
+      <form action="/playlist" method="get">
+        <label class="field-label" for="pendengar">Pilih Pendengar (<code>hasPlaylist/hasLagu</code>)</label>
+        <select name="pendengar" id="pendengar">
+          {% for item in pendengar %}
+          <option value="{{ item.id }}">{{ item.label }}</option>
+          {% endfor %}
+        </select>
+
+        <label class="field-label" for="lagu">Pilih Lagu (<code>terdapatDiPlaylist</code>)</label>
+        <select name="lagu" id="lagu">
+          {% for item in lagu %}
+          <option value="{{ item.id }}" {% if item.id == "Angels_Like_You" %}selected{% endif %}>{{ item.label }}</option>
+          {% endfor %}
+        </select>
+
+        <button type="submit">Telusuri Playlist</button>
+      </form>
+    </div>
+
+    <div class="card" style="border: 2px solid #4a90e2; background-color: #f0f8ff;">
+      <h2>4. Evaluasi Reasoning & Statistik</h2>
+      <p style="font-size: 0.9em; color: #334155;">Bandingkan hasil kueri sebelum vs sesudah <em>reasoning</em>, cek kualitas data, atau eksplorasi graf relasi:</p>
+      <div class="btn-group">
+        <a href="/perbandingan-reasoning"><button type="button">Perbandingan Reasoning</button></a>
+        <a href="/statistik"><button type="button" style="background:#0f766e;">Statistik & Kualitas Data</button></a>
+        <a href="/graf"><button type="button" style="background:#4338ca;">Visualisasi Graf</button></a>
+      </div>
     </div>
   </div>
-</body>
-</html>
+
+  <div class="card" style="margin-top: 20px;">
+    <h2>Hierarki Kelas Ontologi (2 Tingkat <code>rdfs:subClassOf</code>)</h2>
+    <p style="font-size: 0.9em; color: #4b5563;">Struktur kelas pada <code>Musik.owl</code> beserta jumlah individu yang terklasifikasi otomatis oleh reasoner OWL 2 RL:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Kelas</th>
+          <th>Subkelas Dari (<code>rdfs:subClassOf</code>)</th>
+          <th>Tingkat</th>
+          <th>Jumlah Individu (Inferred)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in class_hierarchy %}
+        <tr>
+          <td>
+            {% if c.tingkat == 0 %}
+              <strong><code>Musik:{{ c.nama }}</code></strong>
+            {% elif c.tingkat == 1 %}
+              <span style="padding-left: 20px;">↳ <strong><code>Musik:{{ c.nama }}</code></strong></span>
+            {% else %}
+              <span style="padding-left: 44px;">↳ <code>Musik:{{ c.nama }}</code></span>
+            {% endif %}
+          </td>
+          <td><code>{{ c.induk }}</code></td>
+          <td>Tingkat {{ c.tingkat }}</td>
+          <td><span class="badge badge-info">{{ c.jumlah }} individu</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="notes">
+    <h3>Fitur Semantik yang Diimplementasikan</h3>
+    <ul>
+      <li><strong>Hierarki Kelas 2 Tingkat (<code>rdfs:subClassOf</code>):</strong> <code>KaryaMusik → Lagu → Subgenre</code> (dan <code>AlbumMusik</code>) serta <code>AktorMusik → Musisi → PenyanyiSolo/GrupMusik</code> (dan <code>Pendengar</code>).</li>
+      <li><strong>Relasi Terbalik (<code>owl:inverseOf</code>):</strong> Inferensi otomatis <code>menyanyikan</code>, <code>terdapatDiPlaylist</code>, <code>dimilikiOleh</code>, dan <code>memilikiLagu</code>.</li>
+      <li><strong>Relasi Transitif (<code>owl:TransitiveProperty</code>):</strong> Penelusuran rantai <code>terinspirasiDari</code> antar-musisi.</li>
+    </ul>
+  </div>
+{% endblock %}

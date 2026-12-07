@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Visualisasi Graf Ontologi — Ontologi Musik{% endblock %}
+
+{% block head_extra %}
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+  <style>
+    #mynetwork {
+      width: 100%;
+      height: 600px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+      margin-top: 12px;
+    }
+  </style>
+{% endblock %}
+
+{% block content %}
+  <h1>Visualisasi Graf Pengetahuan Ontologi Musik</h1>
+  <div class="info-box">
+    <span style="color:#2563eb; font-weight:700;">——— Garis Biru Solid:</span> Fakta Eksplisit (<code>raw_graph</code>) &nbsp;|&nbsp;
+    <span style="color:#e11d48; font-weight:700;">- - - Garis Merah Putus-putus:</span> Hasil Inferensi OWL 2 RL (<code>inferred_graph</code>)
+  </div>
+
+  <div id="mynetwork" data-nodes="{{ nodes_json }}" data-edges="{{ edges_json }}"></div>
+
+  <a class="back-link" href="/">← Kembali ke halaman utama</a>
+
+  <script>
+    const container = document.getElementById("mynetwork");
+    const nodes = new vis.DataSet(JSON.parse(container.dataset.nodes));
+    const edges = new vis.DataSet(JSON.parse(container.dataset.edges));
+
+    new vis.Network(
+      container,
+      { nodes: nodes, edges: edges },
+      {
+        nodes: {
+          shape: "dot",
+          size: 14,
+          font: { size: 12, color: "#0f172a" },
+          color: { background: "#2563eb", border: "#1e3a8a" }
+        },
+        edges: {
+          arrows: "to",
+          font: { size: 10, align: "middle" },
+          smooth: { type: "dynamic" }
+        },
+        physics: {
+          stabilization: true,
+          barnesHut: { gravitationalConstant: -3500, springLength: 140 }
+        }
+      }
+    );
+  </script>
+{% endblock %}

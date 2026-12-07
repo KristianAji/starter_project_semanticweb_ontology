@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Ontologi Musik — Semantic Web{% endblock %}</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 24px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    header .nav-wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    nav a {
+      color: #dbeafe;
+      text-decoration: none;
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    nav a:hover, nav a.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+    main {
+      max-width: 1180px;
+      margin: 24px auto;
+      padding: 0 20px 40px;
+    }
+    .card, .info-box, .notes, .query-box, .case-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .info-box {
+      border-left: 5px solid var(--primary);
+    }
+    .subtitle {
+      color: var(--muted);
+      margin-top: -6px;
+      margin-bottom: 18px;
+    }
+    h1, h2, h3 { margin-top: 0; color: #111827; }
+    .grid-2, .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .card-grid .card { margin-bottom: 0; }
+    form.filter-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-end;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 200px;
+      flex: 1 1 200px;
+    }
+    .field-label, label { font-size: 0.88rem; font-weight: 600; color: #374151; display: block; margin-bottom: 4px; }
+    select, input[type="number"], input[type="text"] {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .card form select, .card form input[type="number"] {
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 9px 16px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    button:hover { background: #1d4ed8; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .btn-group a { text-decoration: none; }
+    table, .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #fafafa; }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .badge-ok, .count-inf, .status-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-warn, .count-raw, .badge-inferred, .status-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .badge-info, .badge-direct { background: var(--primary-light); color: var(--primary); }
+    .count-raw, .count-inf, .badge-direct, .badge-inferred {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .status-ok, .status-warn {
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .param-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      margin-right: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .sparql-box, pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin-top: 8px;
+    }
+    code {
+      background: #eef2ff;
+      color: #1e3a8a;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+    .empty, .empty-note {
+      color: var(--muted);
+      font-style: italic;
+      padding: 8px 0;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-link:hover { text-decoration: underline; }
+  </style>
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="/" class="brand">Ontologi Musik — Semantic Web</a>
+      <nav>
+        <a href="/" class="{% if request.path == '/' %}active{% endif %}">Beranda</a>
+        <a href="/genre" class="{% if request.path == '/genre' %}active{% endif %}">Genre & Tahun</a>
+        <a href="/musisi" class="{% if request.path == '/musisi' %}active{% endif %}">Musisi & JSON-LD</a>
+        <a href="/playlist" class="{% if request.path == '/playlist' %}active{% endif %}">Playlist</a>
+        <a href="/statistik" class="{% if request.path == '/statistik' %}active{% endif %}">Statistik & QC</a>
+        <a href="/perbandingan-reasoning" class="{% if request.path == '/perbandingan-reasoning' %}active{% endif %}">Perbandingan Reasoning</a>
+        <a href="/graf" class="{% if request.path == '/graf' %}active{% endif %}">Graf Relasi</a>
+        <a href="/api/lagu" target="_blank">API JSON</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

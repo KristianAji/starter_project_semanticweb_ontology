@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Perbandingan Reasoning — Ontologi Musik{% endblock %}
+
+{% block content %}
+  <h1>Perbandingan Hasil: Tanpa Reasoning vs Dengan OWL 2 RL Reasoning</h1>
+  <div class="info-box">
+    <strong>Total Triple <code>raw_graph</code>:</strong> {{ raw_total }} |
+    <strong>Total Triple <code>inferred_graph</code>:</strong> {{ inf_total }}
+  </div>
+
+  {% for item in results %}
+  <div class="case-block">
+    <h2>{{ item.judul }}</h2>
+    <p><strong>Aksioma OWL:</strong> <code>{{ item.aksioma }}</code></p>
+    <p style="color:#334155;">{{ item.penjelasan }}</p>
+
+    <div class="card-grid">
+      <div class="card">
+        <h3>Tanpa Reasoning <span class="count-raw">{{ item.raw_count }} hasil</span></h3>
+        {% if item.raw_rows %}
+        <table class="data-table">
+          <tbody>
+            {% for row in item.raw_rows %}
+            <tr>
+              {% for col in row %}<td>{{ col }}</td>{% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+          <p class="empty">0 hasil (triple inferensi belum ada di graf mentah).</p>
+        {% endif %}
+      </div>
+
+      <div class="card" style="border: 2px solid #4a90e2; background-color: #f0f8ff;">
+        <h3>Dengan OWL 2 RL Reasoning <span class="count-inf">{{ item.inf_count }} hasil</span></h3>
+        {% if item.inf_rows %}
+        <table class="data-table">
+          <tbody>
+            {% for row in item.inf_rows %}
+            <tr>
+              {% for col in row %}<td>{{ col }}</td>{% endfor %}
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+        {% else %}
+          <p class="empty">0 hasil.</p>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="query-box" style="margin-top: 16px; margin-bottom: 0;">
+      <h3>Kueri SPARQL yang Dijalankan</h3>
+      <pre>{{ item.query }}</pre>
+    </div>
+  </div>
+  {% endfor %}
+
+  <a class="back-link" href="/">← Kembali ke halaman utama</a>
+{% endblock %}

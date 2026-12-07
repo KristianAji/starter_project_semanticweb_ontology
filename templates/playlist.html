@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Penelusuran Playlist — Ontologi Musik{% endblock %}
+
+{% block content %}
+  <h1>Penelusuran Playlist Pendengar & Relasi Balik Lagu</h1>
+
+  <div class="card">
+    <form class="filter-form" action="/playlist" method="get">
+      <div class="form-group">
+        <label for="pendengar">Pilih Pendengar (<code>hasPlaylist/hasLagu</code>)</label>
+        <select name="pendengar" id="pendengar">
+          {% for item in pendengar_list %}
+          <option value="{{ item.id }}" {% if item.id == selected_pendengar %}selected{% endif %}>{{ item.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="lagu">Pilih Lagu (<code>terdapatDiPlaylist</code>)</label>
+        <select name="lagu" id="lagu">
+          {% for item in lagu_list %}
+          <option value="{{ item.id }}" {% if item.id == selected_lagu %}selected{% endif %}>{{ item.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <button type="submit">Telusuri</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h2>Isi Playlist Pendengar (<code>hasPlaylist</code> / <code>hasLagu</code>)</h2>
+      {% if pl_rows %}
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Pendengar</th>
+            <th>Playlist</th>
+            <th>Judul Lagu</th>
+            <th>Artis</th>
+            <th>Tahun</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in pl_rows %}
+          <tr>
+            <td>{{ r[0] }}</td>
+            <td>{{ r[1] }}</td>
+            <td><strong>{{ r[2] }}</strong></td>
+            <td>{{ r[3] }}</td>
+            <td>{{ r[4] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p class="empty">Pendengar ini belum memiliki lagu dalam playlist.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2>Kemunculan Lagu di Playlist (<code>owl:inverseOf</code> Ganda)</h2>
+      {% if rev_rows %}
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Judul Lagu</th>
+            <th>Nama Playlist</th>
+            <th>Pemilik Playlist</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in rev_rows %}
+          <tr>
+            <td><strong>{{ r[0] }}</strong></td>
+            <td>{{ r[1] }}</td>
+            <td>{{ r[2] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p class="empty">Lagu ini belum masuk ke dalam playlist mana pun.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="query-box" style="margin-top: 20px;">
+    <h3>SPARQL 1: Playlist Berdasarkan Pendengar</h3>
+    <pre>{{ query_pl }}</pre>
+  </div>
+
+  <div class="query-box">
+    <h3>SPARQL 2: Playlist & Pemilik dari Sisi Lagu</h3>
+    <pre>{{ query_rev }}</pre>
+  </div>
+
+  <a class="back-link" href="/">← Kembali ke halaman utama</a>
+{% endblock %}
