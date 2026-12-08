@@ -144,11 +144,11 @@ def index():
 def by_genre():
     genres, _, _, _ = get_dropdown_data()
     genre_id = request.args.get("genre", "PopRock")
-    max_tahun_str = request.args.get("max_tahun", "2025")
+    max_tahun_str = request.args.get("max_tahun", "2026")
     try:
         max_tahun = int(max_tahun_str)
     except ValueError:
-        max_tahun = 2025
+        max_tahun = 2026
 
     query_text = SPARQL_PREFIXES + """
 SELECT ?namaLagu ?artis ?namaAlbum ?tahunRilis
@@ -409,7 +409,7 @@ def perbandingan_reasoning():
     cases = [
         {
             "judul": "Q2: Lagu Rilis Sebelum 2010 (via kelas induk Musik:Lagu)",
-            "aksioma": "rdfs:subClassOf (Balada, DancePop, Pop, PopRock ⊑ Lagu)",
+            "aksioma": "rdfs:subClassOf (Balada, DancePop, Pop, PopKlasik, PopRock, RnB, Rock ⊑ Lagu)",
             "penjelasan": "Pada graf mentah, lagu hanya bertipe subkelas spesifik sehingga pencarian Musik:Lagu menghasilkan 0. Setelah reasoning, semua subkelas diturunkan sebagai Lagu.",
             "query": SPARQL_PREFIXES + """
 SELECT ?nama ?artis ?tahun WHERE {
