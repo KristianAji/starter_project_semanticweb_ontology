@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+{% block title %}Profil {{ profil.nama }} — Ontologi Musik{% endblock %}
+
+{% block head_extra %}
+  <script type="application/ld+json">{{ json_ld | safe }}</script>
+{% endblock %}
+
+{% block content %}
+  <h1>Profil Musisi: {{ profil.nama }}</h1>
+
+  <div class="card">
+    <form class="filter-form" action="/musisi" method="get">
+      <div class="form-group">
+        <label for="musisi_id">Pilih Musisi (<code>Musik:Musisi</code>)</label>
+        <select name="id" id="musisi_id">
+          {% for item in musisi_list %}
+          <option value="{{ item.id }}" {% if item.id == selected_id %}selected{% endif %}>{{ item.label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <button type="submit">Tampilkan Profil</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="info-box">
+    <strong>Kategori Kelas:</strong> {{ profil.tipe }} |
+    <strong>Negara Asal:</strong> {{ profil.negara }}
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <h2>Daftar Lagu & Album (<code>owl:inverseOf</code>)</h2>
+      {% if lagu_rows %}
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Judul Lagu</th>
+            <th>Album</th>
+            <th>Tahun</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in lagu_rows %}
+          <tr>
+            <td><strong>{{ r[0] }}</strong></td>
+            <td>{{ r[1] }}</td>
+            <td>{{ r[2] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p class="empty">Belum ada lagu terdaftar untuk musisi ini.</p>
+      {% endif %}
+    </div>
+
+    <div class="card">
+      <h2>Rantai Inspirasi (<code>owl:TransitiveProperty</code>)</h2>
+      {% if insp_rows %}
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Musisi Inspirasi</th>
+            <th>Negara Asal</th>
+            <th>Sumber Fakta</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in insp_rows %}
+          <tr>
+            <td><strong>{{ r[0] }}</strong></td>
+            <td>{{ r[1] }}</td>
+            <td>
+              {% if "Tidak Langsung" in r[2] %}
+                <span class="badge-inferred">{{ r[2] }}</span>
+              {% else %}
+                <span class="badge-direct">{{ r[2] }}</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+        <p class="empty">Musisi ini tidak memiliki relasi <code>terinspirasiDari</code>.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="query-box" style="margin-top: 20px;">
+    <h3>Representasi Linked Data JSON-LD (<code>schema.org</code>)</h3>
+    <pre>{{ json_ld }}</pre>
+  </div>
+
+  <div class="query-box">
+    <h3>SPARQL 1: Lagu & Album via <code>Musik:menyanyikan</code></h3>
+    <pre>{{ query_lagu }}</pre>
+  </div>
+
+  <div class="query-box">
+    <h3>SPARQL 2: Rantai Inspirasi via <code>Musik:terinspirasiDari</code></h3>
+    <pre>{{ query_insp }}</pre>
+  </div>
+
+  <a class="back-link" href="/">← Kembali ke halaman utama</a>
+{% endblock %}

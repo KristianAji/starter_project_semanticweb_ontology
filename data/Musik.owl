@@ -1,0 +1,1216 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#"
+     xml:base="http://www.semanticweb.org/kelompok/ontologies/2026/Musik"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:Musik="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#dimilikiOleh -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#dimilikiOleh">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#hasPlaylist"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#dinyanyikanOleh -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#dinyanyikanOleh">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#menyanyikan"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Musisi"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#hasLagu -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#hasLagu">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#terdapatDiPlaylist"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#hasPlaylist -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#hasPlaylist">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#memilikiLagu -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#memilikiLagu">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#termasukDalamAlbum"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#menyanyikan -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#menyanyikan">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Musisi"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#terdapatDiPlaylist -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#terdapatDiPlaylist">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#terinspirasiDari -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#terinspirasiDari">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Musisi"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Musisi"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#termasukDalamAlbum -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#termasukDalamAlbum">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Album -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Album">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Artis -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Artis">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Nama -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Nama">
+        <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Negara_Asal -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Negara_Asal">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Musisi"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Tahun_Rilis -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Tahun_Rilis">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topDataProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AktorMusik -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AktorMusik"/>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#KaryaMusik"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Balada -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Balada">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#DancePop -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#DancePop">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#GrupMusik -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#GrupMusik">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Musisi"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#KaryaMusik -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#KaryaMusik"/>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#KaryaMusik"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Musisi -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Musisi">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AktorMusik"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AktorMusik"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Musisi"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist"/>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pop -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pop">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PopRock -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PopRock">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#A_Star_Is_Born -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#A_Star_Is_Born">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">A Star Is Born</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Adele -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Adele">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Adele</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inggris</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#All_I_Ask -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#All_I_Ask">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Balada"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Adele"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#25"/>
+        <Album>25</Album>
+        <Artis>Adele</Artis>
+        <Nama>All I Ask</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#All_Or_Nothing -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#All_Or_Nothing">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">All Or Nothing</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Angels_Like_You -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Angels_Like_You">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PopRock"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Miley_Cyrus"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Plastic_Hearts"/>
+        <Album>Plastic Hearts</Album>
+        <Artis>Miley Cyrus</Artis>
+        <Nama>Angels Like You</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Apologize -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Apologize">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PopRock"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#OneRepublic"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Timbaland"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Shock_Value"/>
+        <Album>Shock Value</Album>
+        <Artis>Timbaland, OneRepublic</Artis>
+        <Nama>Apologize</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2007</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Backstreet_Boys -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Backstreet_Boys">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#GrupMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Backstreet Boys</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amerika Serikat</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Bradley_Cooper -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Bradley_Cooper">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bradley Cooper</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amerika Serikat</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Cheap_Thrills -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Cheap_Thrills">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#DancePop"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Sia"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#This_Is_Acting"/>
+        <Album>This Is Acting</Album>
+        <Artis>Sia</Artis>
+        <Nama>Cheap Thrills</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2016</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Coast_to_Coast -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Coast_to_Coast">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Coast to Coast</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Coldplay -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Coldplay">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#GrupMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Coldplay</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inggris</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Daylight -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Daylight">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PopRock"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Maroon_5"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Overexposed_Track_By_Track"/>
+        <Album>Overexposed Track By Track</Album>
+        <Artis>Maroon 5</Artis>
+        <Nama>Daylight</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2012</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Diamonds -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Diamonds">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#DancePop"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Rihanna"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Unapologetic_(Edited_Version)"/>
+        <Album>Unapologetic (Edited Version)</Album>
+        <Artis>Rihanna</Artis>
+        <Nama>Diamonds</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2012</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Down -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Down">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#DancePop"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Jay_Sean"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lil_Wayne"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#All_Or_Nothing"/>
+        <Album>All Or Nothing</Album>
+        <Artis>Jay Sean, Lil Wayne</Artis>
+        <Nama>Down</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2009</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Dua_Lipa -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Dua_Lipa">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dua Lipa</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inggris</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Ed_Sheeran -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Ed_Sheeran">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <terinspirasiDari rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Coldplay"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ed Sheeran</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inggris</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Espresso -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Espresso">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pop"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Sabrina_Carpenter"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Short_n&apos;_Sweet"/>
+        <Album>Short n&apos; Sweet</Album>
+        <Artis>Sabrina Carpenter</Artis>
+        <Nama>Espresso</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Future_Nostalgia -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Future_Nostalgia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Future Nostalgia</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Illuminate -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Illuminate">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Illuminate</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Impossible -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Impossible">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Balada"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#James_Arthur"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#James_Arthur_(Deluxe)"/>
+        <Album>James Arthur (Deluxe)</Album>
+        <Artis>James Arthur</Artis>
+        <Nama>Impossible</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2013</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#James_Arthur -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#James_Arthur">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">James Arthur</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inggris</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Jay_Sean -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Jay_Sean">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Jay Sean</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inggris</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Katy_Perry -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Katy_Perry">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Katy Perry</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amerika Serikat</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lady_Gaga -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lady_Gaga">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lady Gaga</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amerika Serikat</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Larger_Than_Life -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Larger_Than_Life">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#DancePop"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Backstreet_Boys"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Millennium"/>
+        <Album>Millennium</Album>
+        <Artis>Backstreet Boys</Artis>
+        <Nama>Larger Than Life</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1999</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Last_Friday_Night -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Last_Friday_Night">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#DancePop"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Katy_Perry"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Teenage_Dream"/>
+        <Album>Teenage Dream</Album>
+        <Artis>Katy Perry</Artis>
+        <Nama>Last Friday Night (T.G.I.F.)</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2010</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Levitating -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Levitating">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#DancePop"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Dua_Lipa"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Future_Nostalgia"/>
+        <Album>Future Nostalgia</Album>
+        <Artis>Dua Lipa</Artis>
+        <Nama>Levitating</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lil_Wayne -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lil_Wayne">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Lil Wayne</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amerika Serikat</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Love_Story -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Love_Story">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pop"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Taylor_Swift"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Fearless_(Platinum_Edition)"/>
+        <Album>Fearless (Platinum Edition)</Album>
+        <Artis>Taylor Swift</Artis>
+        <Nama>Love Story</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2008</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Maroon_5 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Maroon_5">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#GrupMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Maroon 5</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amerika Serikat</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Miley_Cyrus -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Miley_Cyrus">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Miley Cyrus</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amerika Serikat</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Millennium -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Millennium">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Millennium</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#My_Love -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#My_Love">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Balada"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Westlife"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Coast_to_Coast"/>
+        <Album>Coast to Coast</Album>
+        <Artis>Westlife</Artis>
+        <Nama>My Love</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2000</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Night_Changes -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Night_Changes">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pop"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#One_Direction"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#FOUR_(Deluxe)"/>
+        <Album>FOUR (Deluxe)</Album>
+        <Artis>One Direction</Artis>
+        <Nama>Night Changes</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2014</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Olivia_Rodrigo -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Olivia_Rodrigo">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <terinspirasiDari rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Taylor_Swift"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Olivia Rodrigo</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amerika Serikat</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#OneRepublic -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#OneRepublic">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#GrupMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">OneRepublic</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amerika Serikat</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#One_Direction -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#One_Direction">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#GrupMusik"/>
+        <terinspirasiDari rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Westlife"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">One Direction</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Inggris</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Overexposed_Track_By_Track -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Overexposed_Track_By_Track">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Overexposed Track By Track</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#P_nk -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#P_nk">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">P!nk</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amerika Serikat</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Payphone -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Payphone">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PopRock"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Maroon_5"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Overexposed_Track_By_Track"/>
+        <Album>Overexposed Track By Track</Album>
+        <Artis>Maroon 5</Artis>
+        <Nama>Payphone</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2012</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar"/>
+        <hasPlaylist rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist_Santai"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sofi</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar"/>
+        <hasPlaylist rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist_Semangat"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Chen</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar_3 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar_3">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar"/>
+        <hasPlaylist rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist_Random"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Aji</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Perfect -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Perfect">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pop"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Ed_Sheeran"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#÷_(Deluxe)"/>
+        <Album>÷ (Deluxe)</Album>
+        <Artis>Ed Sheeran</Artis>
+        <Nama>Perfect</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2017</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Plastic_Hearts -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Plastic_Hearts">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Plastic Hearts</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist_Random -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist_Random">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Angels_Like_You"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Daylight"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#My_Love"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Night_Changes"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Payphone"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Shallow"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Viva_La_Vida"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Playlist Random</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist_Santai -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist_Santai">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#All_I_Ask"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Apologize"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Impossible"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Love_Story"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Perfect"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Shape_of_My_Heart"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Traitor"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Treat_You_Better"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#When_We_Were_Young"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Playlist Santai</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist_Semangat -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist_Semangat">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Angels_Like_You"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Cheap_Thrills"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Diamonds"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Down"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Espresso"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Larger_Than_Life"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Last_Friday_Night"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Levitating"/>
+        <hasLagu rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Try"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Playlist Semangat</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Rihanna -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Rihanna">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Rihanna</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Barbados</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#SOUR -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#SOUR">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SOUR</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Sabrina_Carpenter -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Sabrina_Carpenter">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <terinspirasiDari rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Taylor_Swift"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sabrina Carpenter</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amerika Serikat</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Shallow -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Shallow">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Balada"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Bradley_Cooper"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lady_Gaga"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#A_Star_Is_Born"/>
+        <Album>A Star Is Born</Album>
+        <Artis>Lady Gaga, Bradley Cooper</Artis>
+        <Nama>Shallow</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2018</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Shape_of_My_Heart -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Shape_of_My_Heart">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Balada"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Backstreet_Boys"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Black_&amp;_Blue"/>
+        <Album>Black &amp; Blue</Album>
+        <Artis>Backstreet Boys</Artis>
+        <Nama>Shape of My Heart</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2000</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Shawn_Mendes -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Shawn_Mendes">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <terinspirasiDari rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Ed_Sheeran"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Shawn Mendes</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Kanada</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Shock_Value -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Shock_Value">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Shock Value</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Sia -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Sia">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sia</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Australia</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Taylor_Swift -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Taylor_Swift">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <terinspirasiDari rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Backstreet_Boys"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Taylor Swift</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amerika Serikat</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Teenage_Dream -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Teenage_Dream">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Teenage Dream</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#The_Truth_About_Love -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#The_Truth_About_Love">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">The Truth About Love</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#This_Is_Acting -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#This_Is_Acting">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">This Is Acting</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Timbaland -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Timbaland">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Timbaland</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Amerika Serikat</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Traitor -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Traitor">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pop"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Olivia_Rodrigo"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#SOUR"/>
+        <Album>SOUR</Album>
+        <Artis>Olivia Rodrigo</Artis>
+        <Nama>Traitor</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2021</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Treat_You_Better -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Treat_You_Better">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pop"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Shawn_Mendes"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Illuminate"/>
+        <Album>Illuminate</Album>
+        <Artis>Shawn Mendes</Artis>
+        <Nama>Treat You Better</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2017</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Try -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Try">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PopRock"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#P_nk"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#The_Truth_About_Love"/>
+        <Album>The Truth About Love</Album>
+        <Artis>P!nk</Artis>
+        <Nama>Try</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2012</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Viva_La_Vida -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Viva_La_Vida">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PopRock"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Coldplay"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Viva_la_Vida_or_Death_and_All_His_Friends"/>
+        <Album>Viva la Vida or Death and All His Friends</Album>
+        <Artis>Coldplay</Artis>
+        <Nama>Viva La Vida</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2008</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Viva_la_Vida_or_Death_and_All_His_Friends -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Viva_la_Vida_or_Death_and_All_His_Friends">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Viva la Vida or Death and All His Friends</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Westlife -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Westlife">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#GrupMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Westlife</Nama>
+        <Negara_Asal rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Irlandia</Negara_Asal>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#When_We_Were_Young -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#When_We_Were_Young">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Balada"/>
+        <dinyanyikanOleh rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Adele"/>
+        <termasukDalamAlbum rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#25"/>
+        <Album>25</Album>
+        <Artis>Adele</Artis>
+        <Nama>When We Were Young</Nama>
+        <Tahun_Rilis rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</Tahun_Rilis>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#25 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#25">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">25</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Black_&amp;_Blue -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Black_&amp;_Blue">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Black &amp; Blue</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#FOUR_(Deluxe) -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#FOUR_(Deluxe)">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">FOUR (Deluxe)</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Fearless_(Platinum_Edition) -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Fearless_(Platinum_Edition)">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fearless (Platinum Edition)</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#James_Arthur_(Deluxe) -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#James_Arthur_(Deluxe)">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">James Arthur (Deluxe)</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Short_n&apos;_Sweet -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Short_n&apos;_Sweet">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Short n&apos; Sweet</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Unapologetic_(Edited_Version) -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Unapologetic_(Edited_Version)">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Unapologetic (Edited Version)</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/kelompok/ontologies/2026/Musik#÷_(Deluxe) -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#÷_(Deluxe)">
+        <rdf:type rdf:resource="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+        <Nama rdf:datatype="http://www.w3.org/2001/XMLSchema#string">÷ (Deluxe)</Nama>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AktorMusik"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#KaryaMusik"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Playlist"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#AlbumMusik"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Lagu"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Musisi"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pendengar"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#GrupMusik"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PenyanyiSolo"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Balada"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#DancePop"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#Pop"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/kelompok/ontologies/2026/Musik#PopRock"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.9.2019-02-01T07:24:44Z) https://github.com/owlcs/owlapi -->
+

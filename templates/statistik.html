@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Statistik & Kualitas Data — Ontologi Musik{% endblock %}
+
+{% block content %}
+  <h1>Statistik Agregasi & Pemeriksaan Kualitas Data</h1>
+  <p class="subtitle">Dievaluasi terhadap graf terinferensi (<code>inferred_graph</code>).</p>
+
+  <div class="card-grid">
+    <div class="card">
+      <h2>Jumlah Musisi per Negara Asal (Q6)</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Negara Asal</th>
+            <th>Jumlah Musisi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in negara_rows %}
+          <tr>
+            <td><strong>{{ r[0] }}</strong></td>
+            <td>{{ r[1] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Jumlah Lagu per Genre Musik (Q8)</h2>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Genre</th>
+            <th>Jumlah Lagu</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in genre_rows %}
+          <tr>
+            <td><strong>{{ r[0] }}</strong></td>
+            <td>{{ r[1] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 20px;">
+    <h2>Pemeriksaan Kelengkapan & Konsistensi Entitas</h2>
+    {% if qc_konsistensi_rows %}
+      <div class="status-warn">Ditemukan {{ qc_konsistensi_rows|length }} anomali data:</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Entitas</th>
+            <th>Masalah</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in qc_konsistensi_rows %}
+          <tr>
+            <td><code>{{ r[0] }}</code></td>
+            <td>{{ r[1] }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="status-ok">0 Masalah Ditemukan — Seluruh entitas Lagu & Musisi lengkap serta konsisten.</div>
+    {% endif %}
+  </div>
+
+  <div class="card" style="margin-top: 20px;">
+    <h2>Cakupan Kurasi: Lagu Belum Masuk Playlist ({{ qc_playlist_rows|length }} lagu)</h2>
+    {% if qc_playlist_rows %}
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Judul Lagu</th>
+          <th>Artis</th>
+          <th>Tahun Rilis</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in qc_playlist_rows %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td><strong>{{ r[0] }}</strong></td>
+          <td>{{ r[1] }}</td>
+          <td>{{ r[2] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <div class="status-ok">Seluruh lagu sudah masuk ke dalam playlist.</div>
+    {% endif %}
+  </div>
+
+  <div class="query-box">
+    <h3>SPARQL Agregasi Musisi per Negara (Q6)</h3>
+    <pre>{{ q_negara }}</pre>
+  </div>
+
+  <div class="query-box">
+    <h3>SPARQL Agregasi Lagu per Genre Musik (Q8)</h3>
+    <pre>{{ q_genre }}</pre>
+  </div>
+
+  <div class="query-box">
+    <h3>SPARQL Pemeriksaan Konsistensi & Kelengkapan</h3>
+    <pre>{{ q_qc_konsistensi }}</pre>
+  </div>
+
+  <div class="query-box">
+    <h3>SPARQL Lagu Belum Masuk Playlist</h3>
+    <pre>{{ q_qc_playlist }}</pre>
+  </div>
+
+  <a class="back-link" href="/">← Kembali ke halaman utama</a>
+{% endblock %}
