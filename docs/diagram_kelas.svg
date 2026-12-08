@@ -13,7 +13,7 @@
 
   <rect width="1100" height="680" fill="#f8fafc"/>
   <text x="550" y="34" text-anchor="middle" font-size="20" font-weight="bold" fill="#0f172a">Diagram Kelas Ontologi Domain Musik (data/Musik.owl)</text>
-  <text x="550" y="56" text-anchor="middle" font-size="12" fill="#475569">13 Kelas (Hierarki 3 Tingkat) | 9 Object Property | 5 Datatype Property | 76 Individu</text>
+  <text x="550" y="56" text-anchor="middle" font-size="12" fill="#475569">16 Kelas (Hierarki 3 Tingkat) | 9 Object Property | 5 Datatype Property | 257 Individu</text>
 
   <!-- Root: owl:Thing -->
   <rect x="475" y="75" width="150" height="38" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
@@ -75,26 +75,38 @@
   <rect x="145" y="450" width="110" height="38" rx="6" fill="#eff6ff" stroke="#1e40af" stroke-width="1.5"/>
   <text x="200" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">GrupMusik</text>
 
-  <rect x="480" y="450" width="95" height="38" rx="6" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
-  <text x="527" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Balada</text>
+  <rect x="370" y="450" width="90" height="38" rx="6" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
+  <text x="415" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Balada</text>
 
-  <rect x="590" y="450" width="95" height="38" rx="6" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
-  <text x="637" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">DancePop</text>
+  <rect x="470" y="450" width="90" height="38" rx="6" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
+  <text x="515" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">DancePop</text>
 
-  <rect x="700" y="450" width="85" height="38" rx="6" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
-  <text x="742" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Pop</text>
+  <rect x="570" y="450" width="75" height="38" rx="6" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
+  <text x="607" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Pop</text>
 
-  <rect x="800" y="450" width="95" height="38" rx="6" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
-  <text x="847" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">PopRock</text>
+  <rect x="655" y="450" width="95" height="38" rx="6" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
+  <text x="702" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">PopKlasik</text>
+
+  <rect x="760" y="450" width="90" height="38" rx="6" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
+  <text x="805" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">PopRock</text>
+
+  <rect x="860" y="450" width="75" height="38" rx="6" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
+  <text x="897" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">RnB</text>
+
+  <rect x="945" y="450" width="80" height="38" rx="6" fill="#f0fdf4" stroke="#166534" stroke-width="1.5"/>
+  <text x="985" y="474" text-anchor="middle" font-size="13" font-weight="bold" fill="#14532d">Rock</text>
 
   <!-- Inheritance Level 2 -> Level 1 -->
   <path d="M75,450 L75,410 L125,410 L125,342" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#inherit)"/>
   <path d="M200,450 L200,410 L125,410" fill="none" stroke="#334155" stroke-width="1.5"/>
 
-  <path d="M527,450 L527,410 L702,410 L702,367" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#inherit)"/>
-  <path d="M637,450 L637,410 L702,410" fill="none" stroke="#334155" stroke-width="1.5"/>
-  <path d="M742,450 L742,410 L702,410" fill="none" stroke="#334155" stroke-width="1.5"/>
-  <path d="M847,450 L847,410 L702,410" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <path d="M415,450 L415,410 L702,410 L702,367" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#inherit)"/>
+  <path d="M515,450 L515,410 L702,410" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <path d="M607,450 L607,410 L702,410" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <path d="M702,450 L702,410" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <path d="M805,450 L805,410 L702,410" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <path d="M897,450 L897,410 L702,410" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <path d="M985,450 L985,410 L702,410" fill="none" stroke="#334155" stroke-width="1.5"/>
 
   <!-- Object Properties -->
   <!-- Pendengar -> Playlist -->

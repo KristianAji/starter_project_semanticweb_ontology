@@ -6,7 +6,7 @@
 | **File Ontologi** | `data/Musik.owl` (RDF/XML, hasil Protégé) |
 | **Namespace** | `http://www.semanticweb.org/kelompok/ontologies/2026/Musik#` |
 | **Peran Penyusun** | Ontology Engineer + SPARQL & Data |
-| **Statistik Graf** | `raw_graph`: **529 triple** → `inferred_graph` (OWL 2 RL): **1.742 triple** |
+| **Statistik Graf** | `raw_graph`: **1.569 triple** → `inferred_graph` (OWL 2 RL): **4.840 triple** |
 
 ---
 
@@ -22,10 +22,10 @@
 ## 1. Ringkasan Struktur Ontologi
 
 Ontologi `data/Musik.owl` memenuhi seluruh spesifikasi minimum:
-- **13 Kelas** dengan hierarki **3 tingkat**
+- **16 Kelas** dengan hierarki **3 tingkat**
 - **9 Object Property** (seluruhnya memiliki `rdfs:domain` dan `rdfs:range`)
 - **5 Datatype Property** (seluruhnya memiliki `rdfs:domain` dan `rdfs:range`)
-- **76 Individu** (seluruhnya memiliki nilai datatype property terisi)
+- **257 Individu** (seluruhnya memiliki nilai datatype property terisi)
 
 ### 1.1 Hierarki Kelas
 ```text
@@ -41,7 +41,10 @@ owl:Thing
 │       ├── Balada
 │       ├── DancePop
 │       ├── Pop
-│       └── PopRock
+│       ├── PopKlasik
+│       ├── PopRock
+│       ├── RnB
+│       └── Rock
 └── Playlist
 ```
 
@@ -88,12 +91,12 @@ owl:Thing
 
 | Kode | Pertanyaan Kompetensi | Route | Fitur / Aksioma | Tanpa Reasoning | Dengan Reasoning |
 | :--- | :--- | :--- | :--- | :---: | :---: |
-| **Q1** | Lagu berdasarkan genre (`Musik:Lagu`) dengan tahun rilis `<= 2025` | `/genre` | `rdfs:subClassOf` + `FILTER` | 0 | **24** |
-| **Q2** | Lagu yang dirilis sebelum tahun 2010 via kelas induk `Musik:Lagu` | `/perbandingan-reasoning` | `rdfs:subClassOf` + `FILTER` | 0 | **7** |
-| **Q3** | Lagu yang dinyanyikan oleh musisi tertentu (`Musik:Adele`) | `/musisi`, `/perbandingan-reasoning` | `owl:inverseOf` + `rdfs:subClassOf` | 0 | **2** |
+| **Q1** | Lagu berdasarkan genre (`Musik:Lagu`) dengan tahun rilis `<= 2026` | `/genre` | `rdfs:subClassOf` + `FILTER` | 0 | **98** |
+| **Q2** | Lagu yang dirilis sebelum tahun 2010 via kelas induk `Musik:Lagu` | `/perbandingan-reasoning` | `rdfs:subClassOf` + `FILTER` | 0 | **43** |
+| **Q3** | Lagu yang dinyanyikan oleh musisi tertentu (`Musik:Adele`) | `/musisi`, `/perbandingan-reasoning` | `owl:inverseOf` + `rdfs:subClassOf` | 0 | **5** |
 | **Q4** | Rantai inspirasi langsung & tidak langsung (`Musik:Olivia_Rodrigo`) | `/musisi`, `/perbandingan-reasoning` | `owl:TransitiveProperty` | 1 | **2** |
-| **Q5** | Penelusuran playlist & pemiliknya dari sisi lagu | `/playlist`, `/perbandingan-reasoning` | `owl:inverseOf` ganda + `rdfs:subClassOf` | 0 | **25** |
-| **Q6** | Jumlah musisi per negara asal & jumlah lagu per genre | `/statistik` | `COUNT` + `GROUP BY` + `rdfs:subClassOf` | 0 | **6 negara (24 musisi)** |
+| **Q5** | Penelusuran playlist & pemiliknya dari sisi lagu | `/playlist`, `/perbandingan-reasoning` | `owl:inverseOf` ganda + `rdfs:subClassOf` | 0 | **99** |
+| **Q6** | Jumlah musisi per negara asal & jumlah lagu per genre | `/statistik` | `COUNT` + `GROUP BY` + `rdfs:subClassOf` | 0 | **8 negara (67 musisi)** |
 
 ---
 
@@ -127,10 +130,10 @@ WHERE {
 }
 ORDER BY ?tahunRilis ?namaLagu
 ```
-- **Hasil Uji (`?genreUri = Musik:Lagu`, `?maxTahun = 2025`):**
+- **Hasil Uji (`?genreUri = Musik:Lagu`, `?maxTahun = 2026`):**
   - Tanpa reasoning: **0 lagu**
-  - Dengan reasoning: **24 lagu**
-- **Penjelasan:** Aksioma `rdfs:subClassOf` menurunkan seluruh individu dari `Balada`, `DancePop`, `Pop`, dan `PopRock` menjadi bertipe `Musik:Lagu`, sedangkan `FILTER (?tahunRilis <= ?maxTahun)` menyaring tahun rilis.
+  - Dengan reasoning: **98 lagu**
+- **Penjelasan:** Aksioma `rdfs:subClassOf` menurunkan seluruh individu dari `Balada`, `DancePop`, `Pop`, `PopKlasik`, `PopRock`, `RnB`, dan `Rock` menjadi bertipe `Musik:Lagu`, sedangkan `FILTER (?tahunRilis <= ?maxTahun)` menyaring tahun rilis.
 
 ---
 
@@ -150,14 +153,7 @@ ORDER BY ?tahun ?nama
 ```
 - **Perbandingan Hasil:**
   - **Tanpa reasoning (`raw_graph`):** **0 baris**
-  - **Dengan reasoning (`inferred_graph`):** **7 baris**:
-    1. *Larger Than Life* — Backstreet Boys (1999)
-    2. *My Love* — Westlife (2000)
-    3. *Shape of My Heart* — Backstreet Boys (2000)
-    4. *Apologize* — Timbaland, OneRepublic (2007)
-    5. *Love Story* — Taylor Swift (2008)
-    6. *Viva La Vida* — Coldplay (2008)
-    7. *Down* — Jay Sean, Lil Wayne (2009)
+  - **Dengan reasoning (`inferred_graph`):** **43 baris** (termasuk *Can't Help Falling in Love* — Elvis Presley (1961), *My Way* — Frank Sinatra (1969), *Let It Be* — The Beatles (1970), *Bohemian Rhapsody* — Queen (1975), *Larger Than Life* — Backstreet Boys (1999), *Love Story* — Taylor Swift (2008), dll.)
 - **Penjelasan:** Pada `raw_graph`, setiap lagu hanya memiliki `rdf:type` ke subkelas genrenya masing-masing, sehingga pencarian `rdf:type Musik:Lagu` menghasilkan 0. Setelah reasoning `rdfs:subClassOf`, ketujuh lagu `< 2010` berhasil ditemukan.
 
 ---
@@ -177,9 +173,12 @@ ORDER BY ?tahun
 ```
 - **Perbandingan Hasil:**
   - **Tanpa reasoning (`raw_graph`):** **0 baris**
-  - **Dengan reasoning (`inferred_graph`):** **2 baris**:
-    1. *When We Were Young* (2015)
-    2. *All I Ask* (2015)
+  - **Dengan reasoning (`inferred_graph`):** **5 baris**:
+    1. *Make You Feel My Love* (2008)
+    2. *When We Were Young* (2015)
+    3. *All I Ask* (2015)
+    4. *Love in the Dark* (2015)
+    5. *Easy on Me* (2021)
 - **Penjelasan:** Di file OWL hanya ditulis relasi `Lagu Musik:dinyanyikanOleh Musisi` dan tipe `Musik:Adele` adalah `Musik:PenyanyiSolo`. Reasoner OWL 2 RL menerapkan `owl:inverseOf` (`dinyanyikanOleh` ≡ `menyanyikan`⁻) dan `rdfs:subClassOf` (`PenyanyiSolo` ⊑ `Musisi`).
 
 ---
@@ -222,7 +221,7 @@ ORDER BY ?namaLagu ?namaPlaylist
 ```
 - **Perbandingan Hasil:**
   - **Tanpa reasoning (`raw_graph`):** **0 baris**
-  - **Dengan reasoning (`inferred_graph`):** **25 baris**
+  - **Dengan reasoning (`inferred_graph`):** **99 baris**
 - **Penjelasan:** Di file OWL, relasi ditulis dari arah `Pendengar hasPlaylist Playlist` dan `Playlist hasLagu Lagu`. Reasoner membalikkan kedua relasi tersebut melalui `owl:inverseOf` (`terdapatDiPlaylist` dan `dimilikiOleh`) sehingga penelusuran dari arah `Lagu` dapat berjalan.
 
 ---
@@ -241,13 +240,15 @@ GROUP BY ?negaraAsal
 ORDER BY DESC(?jumlahMusisi) ?negaraAsal
 ```
 - **Hasil (pada `inferred_graph`):**
-  - Amerika Serikat: **13** musisi
-  - Inggris: **7** musisi
+  - Amerika Serikat: **30** musisi
+  - Inggris: **14** musisi
+  - Indonesia: **11** musisi
+  - Kanada: **5** musisi
+  - Irlandia: **4** musisi
   - Australia: **1** musisi
   - Barbados: **1** musisi
-  - Irlandia: **1** musisi
-  - Kanada: **1** musisi
-  *(Total: 24 musisi; pada `raw_graph` menghasilkan 0 karena seluruh individu bertipe `PenyanyiSolo` atau `GrupMusik`)*
+  - Swedia: **1** musisi
+  *(Total: 67 musisi; pada `raw_graph` menghasilkan 0 karena seluruh individu bertipe `PenyanyiSolo` atau `GrupMusik`)*
 
 ---
 
@@ -274,7 +275,7 @@ WHERE {
   }
 }
 ```
-- **Hasil Pemeriksaan:** **0 masalah ditemukan** (seluruh 24 lagu memiliki `dinyanyikanOleh`, seluruh 24 musisi memiliki `Negara_Asal`, dan tidak ada individu dengan tipe ganda `Lagu` & `Musisi`).
+- **Hasil Pemeriksaan:** **0 masalah ditemukan** (seluruh 98 lagu memiliki `dinyanyikanOleh`, seluruh 67 musisi memiliki `Negara_Asal`, dan tidak ada individu dengan tipe ganda `Lagu` & `Musisi`).
 
 ### 5.2 Kueri Pemeriksaan Lagu Tanpa Playlist
 ```sparql
@@ -288,5 +289,5 @@ WHERE {
 }
 ORDER BY ?namaLagu
 ```
-- **Hasil Pemeriksaan:** **0 lagu ditemukan** (seluruh 24 lagu sudah terdaftar minimal pada satu playlist melalui relasi invers `terdapatDiPlaylist`).
+- **Hasil Pemeriksaan:** **0 lagu ditemukan** (seluruh 98 lagu sudah terdaftar minimal pada satu playlist melalui relasi invers `terdapatDiPlaylist`).
 - **Tindak Lanjut & Verifikasi:** Data pada `data/Musik.owl` telah diverifikasi konsisten dan lengkap sebelum rilis aplikasi web.
