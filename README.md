@@ -18,7 +18,7 @@ Proyek ini dikembangkan dari starter project [`starter_project_semanticweb_ontol
 
 ## Video Demo
 
-- **Tautan Video Demo (maks. 5 menit):** `[Lengkapi tautan YouTube / Google Drive di sini]`
+- **Tautan Video Demo (maks. 5 menit):** https://youtu.be/jWBTKe9q5O8
 
 ---
 
