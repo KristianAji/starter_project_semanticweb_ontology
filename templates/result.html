@@ -2,42 +2,31 @@
 {% block title %}{{ title }}{% endblock %}
 
 {% block content %}
-  <h1>{{ title }}</h1>
-  {% if subtitle %}<p class="subtitle">{{ subtitle }}</p>{% endif %}
-
-  <div class="card">
-    <form class="filter-form" action="/genre" method="get">
-      <div class="form-group">
-        <label for="genre">Genre (<code>rdfs:subClassOf Musik:Lagu</code>)</label>
-        <select name="genre" id="genre">
-          <option value="Lagu" {% if selected_genre == "Lagu" %}selected{% endif %}>Lagu (Semua Subgenre)</option>
-          {% for item in genres %}
-          <option value="{{ item.id }}" {% if item.id == selected_genre %}selected{% endif %}>{{ item.label }}</option>
-          {% endfor %}
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="max_tahun">Tahun Rilis Maksimal (&lt;=)</label>
-        <input type="number" name="max_tahun" id="max_tahun" value="{{ max_tahun }}" min="1900" max="2030">
-      </div>
-      <div>
-        <button type="submit">Terapkan Filter</button>
-      </div>
-    </form>
+  <div class="page-head">
+    <h1>{{ title }}</h1>
+    {% if subtitle %}<p class="subtitle">{{ subtitle }}</p>{% endif %}
   </div>
 
-  {% if params %}
-  <div class="info-box">
-    <strong>Parameter <code>initBindings</code>:</strong>
-    {% for k, v in params.items() %}
-      <span class="param-badge">{{ k }} = {{ v }}</span>
-    {% endfor %}
-  </div>
-  {% endif %}
+  <form class="filter-bar" action="/genre" method="get">
+    <div class="form-group">
+      <label for="genre">Genre</label>
+      <select name="genre" id="genre">
+        <option value="Lagu" {% if selected_genre == "Lagu" %}selected{% endif %}>Semua genre</option>
+        {% for item in genres %}
+        <option value="{{ item.id }}" {% if item.id == selected_genre %}selected{% endif %}>{{ item.label }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="max_tahun">Tahun rilis maksimal</label>
+      <input type="number" name="max_tahun" id="max_tahun" value="{{ max_tahun }}" min="1900" max="2030">
+    </div>
+    <button type="submit">Terapkan</button>
+  </form>
 
   <div class="card">
     {% if rows %}
-      <p>Ditemukan <strong>{{ rows|length }}</strong> hasil:</p>
+      <h2>Hasil <span class="count">{{ rows|length }} lagu</span></h2>
       <table class="data-table">
         <thead>
           <tr>
@@ -59,10 +48,15 @@
     {% endif %}
   </div>
 
-  <div class="query-box">
-    <h3>SPARQL yang dijalankan (<code>prepareQuery</code>)</h3>
+  <details class="fold">
+    <summary>Lihat kueri SPARQL</summary>
+    {% if params %}
+    <p>
+      {% for k, v in params.items() %}<span class="param-badge">{{ k }} = {{ v }}</span>{% endfor %}
+    </p>
+    {% endif %}
     <pre>{{ query }}</pre>
-  </div>
+  </details>
 
-  <a class="back-link" href="/">← Kembali ke halaman utama</a>
+  <a class="back-link" href="/">← Kembali ke beranda</a>
 {% endblock %}

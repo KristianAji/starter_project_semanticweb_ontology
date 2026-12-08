@@ -12,7 +12,7 @@
   <div class="case-block">
     <h2>{{ item.judul }}</h2>
     <p><strong>Aksioma OWL:</strong> <code>{{ item.aksioma }}</code></p>
-    <p style="color:#334155;">{{ item.penjelasan }}</p>
+    <p style="color:var(--muted);">{{ item.penjelasan }}</p>
 
     <div class="card-grid">
       <div class="card">
@@ -32,7 +32,7 @@
         {% endif %}
       </div>
 
-      <div class="card" style="border: 2px solid #4a90e2; background-color: #f0f8ff;">
+      <div class="card card-highlight">
         <h3>Dengan OWL 2 RL Reasoning <span class="count-inf">{{ item.inf_count }} hasil</span></h3>
         {% if item.inf_rows %}
         <table class="data-table">
